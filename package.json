@@ -24,7 +24,7 @@
     ],
     "linux": {
       "category": "Office",
-      "description": "Conferência local da folha de dezembro/2026 nos dois regimes de jornada: 44h e divisor 220 até 15/12, 42h e divisor 210 desde 16/12, hora extra e repouso faltante por funcionário.",
+      "description": "Confer\u00eancia local da folha de dezembro/2026 nos dois regimes de jornada: 44h e divisor 220 at\u00e9 15/12, 42h e divisor 210 desde 16/12, hora extra e repouso faltante por funcion\u00e1rio.",
       "icon": "build/icon.png",
       "syncDesktopName": true,
       "target": [
@@ -82,7 +82,7 @@
     "react-dom": "19.2.1",
     "zod": "4.6.7"
   },
-  "description": "Dezembro/2026 tem duas jornadas: 44h e divisor 220 até 15/12, 42h e divisor 210 desde 16/12, semana mista de 14 a 20/12. Importa ponto e salário, separa os regimes dia a dia e aponta hora extra e repouso faltante. 100% local, grátis, em pt-BR.",
+  "description": "Dezembro/2026 tem duas jornadas: 44h e divisor 220 at\u00e9 15/12, 42h e divisor 210 desde 16/12, semana mista de 14 a 20/12. Importa ponto e sal\u00e1rio, separa os regimes dia a dia e aponta hora extra e repouso faltante. 100% local, gr\u00e1tis, em pt-BR.",
   "desktopName": "Folha Dois Regimes",
   "devDependencies": {
     "@eslint/js": "9.39.2",
@@ -124,7 +124,9 @@
     "minimatch": "^11.0.8",
     "qs": "^6.16.1",
     "tar": "^8.1.7",
-    "tinypool": "2.2.0"
+    "tinypool": "2.2.0",
+    "plist": "^5.2.2",
+    "semver": "^7.8.6"
   },
   "private": true,
   "scripts": {
