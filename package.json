@@ -74,6 +74,7 @@
   },
   "private": true,
   "scripts": {
+    "design-lint": "node scripts/design-lint.mjs",
     "build": "npm run build:electron && vite build",
     "build:electron": "tsc -p tsconfig.electron.json",
     "build:web": "vite build",
