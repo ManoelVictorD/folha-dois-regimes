@@ -6,7 +6,7 @@ Dezembro/2026 tem duas regras de jornada no mesmo mês: 44 horas
 semanais, divisor 220 e 1 repouso até 15/12; 42 horas, divisor 210 e
 2 repousos a partir de 16/12, com a semana de 14 a 20/12 mista
 (EC 141/2026, conforme MTE e guias de folha de dezembro/2026).
-Aplicativo desktop 100% local, gratuito e em pt-BR, com demo web do
+Aplicativo desktop local, gratuito e em pt-BR, com demo web do
 mesmo núcleo: importa ponto e salário, separa os regimes dia a dia e
 aponta hora extra e repouso faltante antes do fechamento. Nenhum dado
 sai da máquina.
@@ -76,8 +76,9 @@ demo construída (console silencioso, zero rede externa).
 
 ## Segurança e privacidade
 
-Sem servidor, conta, telemetria ou rede no app (CSP
-`connect-src 'none'`). Estado local validado com Zod no processo
+Sem servidor, conta ou telemetria. A única rede do app empacotado
+é a checagem de atualização nas Releases do GitHub, sem dado do
+estado (CSP `connect-src 'none'` no renderer). Estado local validado com Zod no processo
 principal do Electron, escrita atômica 0600 e cofre AES-GCM na demo
 web. Modelo de ameaças em `THREAT-MODEL.md`, privacidade em
 `PRIVACY.md`, resposta a incidente em `docs/INCIDENT-RESPONSE.md`.
