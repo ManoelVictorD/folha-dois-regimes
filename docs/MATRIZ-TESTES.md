@@ -43,7 +43,7 @@ AUD-01 a AUD-09 (`docs/AUDITORIA-NASCIMENTO.md`).
 | 32 | innerHTML | Zero em `src/`; guarda de teste reprova HTML interno e document.write |
 | 33 | Monolito de UI | App.tsx até 500 linhas; guarda reprova UI acima de 800 |
 | 34 | Design/personalidade | Tokens de quadro de escala, faixa de dezembro e semana mista; teste reprova paleta Armadaine e modelo |
-| 35 | Estados de UI | Carregando (skeleton com `role=status` e `aria-busy`, testado com IPC pendente em `src/components/__tests__/App.test.tsx`), vazio, erro, sucesso, vencido, foco, reduced-motion e impressão |
+| 35 | Estados de UI | Carregando (skeleton com `role=status` e `aria-busy`, testado com IPC pendente em `src/components/__tests__/App.test.tsx`), vazio, erro com recuperação, sucesso, desabilitado sem entrada, vencido, foco, reduced-motion e impressão |
 | 36 | Golden/diferencial | Hora extra conferida contra cálculo manual: salário de R$ 4.200,00, 264 minutos extras no divisor 210 com adicional de 50% dão R$ 132,00 |
 | 37 | Concorrência/race | Escrita atômica exclusiva com fsync e rename; leitura por descritor único (`openSync` + `fstatSync` + `readFileSync(fd)`) em Electron e nos scripts, sem `statSync`/`existsSync` pelo caminho; regressão funcional e guarda em `src/lib/__tests__/elevacao-guard.test.ts` (padrão herdado com regressão desde o nascimento) |
 | 38 | Proveniência | Actions por SHA com `actions.lock`, SBOM, Scorecard, zizmor, dependency-review |

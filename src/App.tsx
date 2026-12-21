@@ -143,6 +143,8 @@ export default function App() {
   const registroDia = funcionario.ponto[diaSelecionado - 1];
   const regimeDia = regimeDoDia(diaSelecionado, p);
   const maiorBarra = Math.max(resultado.extrasMinA, resultado.extrasMinB, 1);
+  const semPonto = estado.funcionarios.every((f) =>
+    f.ponto.every((d) => d.tipo === 'sem-registro'));
 
   const mudarParam = (campo: keyof Estado['parametros'], valor: number | string) =>
     setEstado((e) => ({ ...e, parametros: { ...e.parametros, [campo]: valor } }));
@@ -240,6 +242,13 @@ export default function App() {
       <div className="grade">
         <section className="cartao" aria-labelledby="titulo-equipe">
           <h2 id="titulo-equipe">Equipe e ponto</h2>
+          {semPonto ? (
+            <p className="vazio" role="status">
+              Nenhum ponto registrado ainda: a conferência fica vazia até você
+              importar o CSV do ponto de dezembro ou registrar os dias um a um
+              na faixa do mês.
+            </p>
+          ) : null}
           <div className="campo">
             <label htmlFor="empresa">Empresa</label>
             <input id="empresa" value={estado.empresa} maxLength={120}
@@ -288,7 +297,9 @@ export default function App() {
             <textarea id="csv" rows={4} value={csv} onChange={(e) => setCsv(e.target.value)} />
           </div>
           <div className="acoes nao-imprimir">
-            <button type="button" onClick={importarCsvAgora}>Importar CSV</button>
+            <button type="button" onClick={importarCsvAgora} disabled={!csv.trim()}>
+              Importar CSV
+            </button>
             <button type="button" className="secundario"
               onClick={() => { baixar('folha-dois-regimes-resumo.csv', exportarCsv(estado), 'text/csv'); setMensagem('Resumo por funcionário exportado em CSV.'); }}>
               Exportar resumo CSV
@@ -479,7 +490,10 @@ export default function App() {
               }}>
               Exportar JSON
             </button>
-            <button type="button" className="secundario" onClick={importarJsonAgora}>Importar JSON</button>
+            <button type="button" className="secundario" onClick={importarJsonAgora}
+              disabled={!jsonTexto.trim()}>
+              Importar JSON
+            </button>
           </div>
         </section>
       </div>

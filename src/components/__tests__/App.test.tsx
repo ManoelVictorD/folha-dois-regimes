@@ -166,3 +166,73 @@ describe('App Folha Dois Regimes', () => {
     expect(screen.getByText(/Checklist do fechamento \(1\/8\)/)).toBeInTheDocument();
   });
 });
+
+describe('estados de UI (carregando, vazio, erro, sucesso, desabilitado)', () => {
+  it('carregando: skeleton com role=status e aria-busy até o estado salvo abrir', async () => {
+    // IPC do desktop pendente: o carregando fica visível até liberar.
+    let liberar: (valor: unknown) => void = () => undefined;
+    window.folhaDoisRegimes = {
+      carregarEstado: () => new Promise((resolve) => { liberar = resolve; }),
+      salvarEstado: async () => true,
+      infoApp: async () => ({ version: '1.0.0', platform: 'linux' }),
+    };
+    const { container } = render(<App />);
+    // Antes da leitura assíncrona terminar, só o esqueleto aparece:
+    // nenhum formulário pela metade e nenhum salto de layout depois.
+    expect(screen.getByRole('status', { name: 'Carregando o fechamento salvo' })).toBeInTheDocument();
+    expect(screen.getByText(/Carregando o fechamento salvo/)).toHaveClass('carregando');
+    expect(container.querySelector('main')).toHaveAttribute('aria-busy', 'true');
+    expect(screen.queryByLabelText('Empresa')).not.toBeInTheDocument();
+    liberar(null);
+    delete window.folhaDoisRegimes;
+    await waitFor(() =>
+      expect(screen.queryByRole('status', { name: 'Carregando o fechamento salvo' })).not.toBeInTheDocument());
+    expect(container.querySelector('main')).toHaveAttribute('aria-busy', 'false');
+    expect(screen.getByLabelText('Empresa')).toBeInTheDocument();
+  });
+  it('vazio: folha sem ponto nomeia o vazio e a próxima ação, exemplo preenche', async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByLabelText('Empresa')).toBeInTheDocument());
+    expect(screen.queryByText(/Nenhum ponto registrado ainda/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Começar do zero' }));
+    const vazio = screen.getByText(/Nenhum ponto registrado ainda/);
+    expect(vazio).toHaveClass('vazio');
+    expect(vazio).toHaveTextContent(/importar o CSV do ponto de dezembro/);
+    fireEvent.click(screen.getByRole('button', { name: 'Exemplo fictício' }));
+    expect(screen.queryByText(/Nenhum ponto registrado ainda/)).not.toBeInTheDocument();
+  });
+  it('erro com recuperação: CSV inválido alerta e o válido limpa o erro', async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByLabelText('Empresa')).toBeInTheDocument());
+    const csv = screen.getByLabelText(/Importar CSV/);
+    fireEvent.change(csv, { target: { value: 'lixo;sem;formato' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Importar CSV' }));
+    expect(screen.getByRole('alert')).toHaveClass('erro');
+    fireEvent.change(csv, {
+      target: { value: 'funcionario;salario;dia;minutos;tipo\nAna;4200,00;16;528;trabalho' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Importar CSV' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByText(/Ponto importado: 1 funcionário/)).toHaveClass('sucesso');
+  });
+  it('sucesso: confirmação em role=status após importar', async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByLabelText('Empresa')).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'Importar CSV' }));
+    const sucesso = screen.getByText(/Ponto importado: 1 funcionário/);
+    expect(sucesso).toHaveClass('sucesso');
+    expect(sucesso).toHaveAttribute('role', 'status');
+  });
+  it('desabilitado: importar sem entrada fica desabilitado e libera ao digitar', async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByLabelText('Empresa')).toBeInTheDocument());
+    const importarJson = screen.getByRole('button', { name: 'Importar JSON' });
+    expect(importarJson).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Estado em JSON'), { target: { value: '{}' } });
+    expect(importarJson).toBeEnabled();
+    const importarCsv = screen.getByRole('button', { name: 'Importar CSV' });
+    expect(importarCsv).toBeEnabled();
+    fireEvent.change(screen.getByLabelText(/Importar CSV/), { target: { value: '   ' } });
+    expect(importarCsv).toBeDisabled();
+  });
+});
