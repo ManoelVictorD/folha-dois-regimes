@@ -6,6 +6,8 @@ Formato baseado em Keep a Changelog e versionamento SemVer. Mudança sem registr
 
 ### Adicionado
 
+- Passada ESP-01 a ESP-07: skills de design registradas no DESIGN, mobile com N/A justificado e especialistas amarrados à tag v1.0.0.
+
 - Performance de campo e quadros longos, fronteira de erro acessível, runbook com alerta por taxa de queima, documentação nos quatro modos, canal de release com verificação de atestação e conferência de links no CI.
 
 ## 1.0.0 (2026-12-21)

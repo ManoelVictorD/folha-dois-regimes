@@ -1,6 +1,6 @@
 # Especialistas por disciplina: folha-dois-regimes (ESP-01 a ESP-21)
 
-Parecer de nascimento em 21/12/2026, um especialista por disciplina, com evidência no repositório. Numeração conferida contra o ROSTER oficial em 21/12/2026, na passada ESP-01 a ESP-07: cada código abaixo é o departamento do ROSTER, sem disciplina inventada. N/A só por superfície inexistente, com o motivo na linha.
+Parecer de nascimento em 21/12/2026, conferido na passada ESP-01 a ESP-07 do mesmo dia e amarrado à árvore resultante, marcada pela tag v1.0.0 com release e SBOM. Um especialista por disciplina, com evidência no repositório. Numeração conferida contra o ROSTER oficial em 21/12/2026, na passada ESP-01 a ESP-07: cada código abaixo é o departamento do ROSTER, sem disciplina inventada. N/A só por superfície inexistente, com o motivo na linha.
 
 | Código | Disciplina | Veredito | Evidência |
 |---|---|---|---|

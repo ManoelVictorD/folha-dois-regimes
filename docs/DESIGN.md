@@ -33,6 +33,14 @@ o núcleo puro compartilhado entre desktop e demo é o que garante a
 mesma conta nos dois; HTML puro foi comparado e rejeitado por perder
 tipagem, testes de componente e o cofre já provados. Fontes do
 sistema, sem fonte externa, dentro do orçamento de performance.
+Skills de design consideradas na mesma consulta (A140): oil-ui e
+ui-craft adaptadas para densidade de ferramenta profissional sem
+perder respiro; superdesign-skill e designtaste rejeitadas como
+fonte de molde para este produto, porque a identidade nasce do
+quadro de escala e não de padrão pronto; a skill interna de
+auditoria de interface manda sobre as externas em caso de conflito.
+Sem licença de uso de código de terceiros: referência visual apenas,
+nenhum trecho copiado.
 
 Hierarquia com respiro, contraste WCAG AA nos textos, estados
 completos (carregando com skeleton, vazio, erro, sucesso, vencido,
