@@ -52,6 +52,10 @@ try {
   await janela.waitForLoadState("domcontentloaded");
   const texto = await janela.evaluate(() => document.body.innerText.slice(0, 500));
   assert(texto.length > 0, "janela do desktop sem conteudo");
+  // O renderer salva o estado inicial com debounce de 400 ms apos
+  // carregar; esperar assentar para o autosave nao sobrescrever o
+  // estado deste teste no meio da ida e volta do IPC.
+  await janela.waitForTimeout(2000);
 
   const resultado = await janela.evaluate(async (estado) => {
     const api = window.folhaDoisRegimes;
@@ -66,7 +70,7 @@ try {
   assert(!resultado.erro, resultado.erro ?? "erro ipc");
   assert(resultado.info.platform.length > 0, "infoApp sem plataforma");
   assert(resultado.salvou === true, "salvarEstado valido recusado");
-  assert(resultado.carregado?.empresa === "Empresa IPC", "carregarEstado nao devolveu o salvo");
+  assert(resultado.carregado?.empresa === "Empresa IPC", `carregarEstado nao devolveu o salvo: ${JSON.stringify(resultado).slice(0, 400)}`);
   assert(resultado.hostil === false, "estado hostil foi aceito pelo main");
   assert(resultado.depoisDoAtaque?.empresa === "Empresa IPC", "ataque corrompeu o estado salvo");
 
