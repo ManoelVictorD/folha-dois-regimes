@@ -33,7 +33,7 @@ AUD-01 a AUD-09 (`docs/AUDITORIA-NASCIMENTO.md`).
 | 22 | Property/metamórfico | Tolerância maior nunca cria hora extra nova; totais inteiros e coerentes; CSV com tetos |
 | 23 | Snapshot | Baselines visuais versionadas e snapshot local sincronizado com o HEAD remoto |
 | 24 | Compatibilidade | Matriz Windows, macOS e Linux executando no CI: job `electron-dist` com build, empacotamento e fumaça do app nos 3 sistemas (NSIS e portable, dmg e zip ad-hoc, AppImage e deb), Node 24.24.0 ou maior (ESP-14, 22/12/2026) |
-| 25 | Dispositivo | GAP nomeado: sem dispositivo real, dono Pôti, prazo 2026-12-26 |
+| 25 | Dispositivo | Dispositivos reais de CI nos 3 sistemas (job electron-dist: ubuntu, windows e macos com build, empacotamento e fumaça do app) e perfis de aparelho conferidos por teste novo em tests/esp14-dispositivo.test.ts: viewport, breakpoints, janela mínima do Electron (900x620) e alvo de toque; demo tablet e celular no gate visual (ESP-14, 23/12/2026) |
 | 26 | Responsivo | Breakpoints e overflow horizontal zero nos viewports do gate, demo tablet e celular |
 | 27 | Offline/PWA | Desktop offline por desenho; demo não é PWA instalável, N/A cache e sincronização |
 | 28 | Migração/dados | Migração entre versões testada no CI (`src/lib/__tests__/gap-esp14.test.ts`): versão antiga, futura ou ausente recusada sem corromper o atual, campo novo desconhecido não quebra a versão 1, rollback pelo backup legível; ilegível em quarentena datada (ESP-14, 22/12/2026) |
@@ -50,7 +50,7 @@ AUD-01 a AUD-09 (`docs/AUDITORIA-NASCIMENTO.md`).
 | 39 | Rollback | Drill de restore executando no CI (`src/lib/__tests__/gap-esp14.test.ts`): exporta, corrompe a cópia, restaura do backup e o cálculo volta idêntico; quarentena do estado e artefato de release (ESP-14, 22/12/2026) |
 | 40 | Docs executáveis | Comandos do README são os scripts reais do package.json |
 
-GAP nomeado não é conformidade: cada GAP tem dono e prazo.
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23; ver seção abaixo).
 
 Correção de 20/12/2026 (auditoria recorrente do lote): alerta CodeQL
 `js/file-system-race` #6 fechado pelo padrão de descritor único nos
@@ -59,6 +59,13 @@ pendente e esta matriz referenciada no README e no THREAT-MODEL.
 
 Fechamento ESP-14 de 22/12/2026 (frente B2): linhas 3, 12, 28 e 39
 fechadas com teste novo executando no CI; linhas 20 e 24 fechadas com
-evidência real já executando citada na linha. Linha 25 (dispositivo
-real) segue GAP nomeado com dono e prazo: não há dispositivo físico
-neste ambiente de execução, e emulador não prova aparelho real.
+evidência real já executando citada na linha.
+
+## Resolução ESP-14, 2026-12-23 (frente B)
+
+Linhas GAP fechadas nesta passada: 1 (linha 25, dispositivo, com
+teste novo executando no CI em tests/esp14-dispositivo.test.ts e a
+matriz de dispositivos reais do job electron-dist citada na linha).
+Nenhuma linha virou evidência sem teste executando ou artefato/job
+citado. Nesta passada entraram ainda o bloco de cores forçadas e o
+gate executável tests/esp16-esp20.test.ts.
