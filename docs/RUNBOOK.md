@@ -1,60 +1,70 @@
-# Runbook de operação: Folha Dois Regimes
+# Operação da Folha Dois Regimes
 
-Superfície operada: aplicativo desktop local e demo web estática, sem servidor próprio. Este runbook cobre a
-demonstração pública e o caminho de recuperação. Dado local da
-pessoa nunca é tocado pela recuperação.
+Dezembro de 2026 tem duas regras de jornada no mesmo mês, e este
+aplicativo existe para não deixar a folha misturar as duas: até 15/12
+valem 44 horas semanais, divisor 220 e um repouso; a partir de 16/12,
+42 horas, divisor 210 e dois repousos, com a semana de 14 a 20/12
+mista, conforme a EC 141/2026 e os guias de folha do mês. Desktop
+local com demo web do mesmo núcleo; dado de folha não sai da máquina.
 
-## Sinais
+## A fronteira que concentra os defeitos
 
-- Workflow de uptime de hora em hora: falha abre issue de alerta e a
-  issue só fecha com recuperação verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, testes, orçamento de performance e
-  conferência de links reprovam antes da publicação.
-- Na interface, `window.__observabilidadeUi` guarda erros, quadros
-  longos e Core Web Vitals do aparelho, sem enviar nada para fora.
-- Painel de operação: aba Actions do repositório, issue de alerta do
-  uptime e página de releases. Sem serviço pago de observabilidade,
-  o custo de observabilidade é zero e declarado: GitHub Actions,
-  GitHub Pages e o registro local da interface.
+Quase todo erro plausível mora na virada: hora extra calculada com o
+divisor do regime errado, repouso contado duas vezes na semana mista,
+ou a regra nova aplicada retroativamente ao mês inteiro. Por isso o
+diagnóstico de qualquer relato começa perguntando em qual lado do dia
+16 o lançamento cai e qual divisor a tela mostrou. A regra vive em
+`src/lib/core.ts`, a entrada é validada em `src/lib/validate.ts` e a
+ponte entre tela e processo principal é conferida por
+`scripts/ipc-real-check.mjs`, que existe porque IPC quebrado já
+fingiu ser erro de cálculo em projeto irmão.
 
-## Alerta por taxa de queima
+## Subir demo e desktop
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por `scripts/taxa-de-queima.mjs`:
+`npm run dev` para a demo em trabalho, `npm run build:web` para o
+pacote do `pages.yml`. Desktop com `npm run dev:electron`, que compila
+o processo principal antes de abrir. `npm run dist` gera AppImage e
+deb só localmente; release pública sai pelo `release.yml` com somas e
+atestação. Lint, testes de `src/lib/__tests__/` e
+`npm run console-check` verdes são pré-condição de qualquer subida,
+porque console com mensagem na demo já foi sinal de cálculo quebrado
+silencioso.
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+## Saúde, além da página no ar
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta.
+`uptime.yml` e o objetivo de 99% em `docs/SLO.md` cobrem a demo, que
+não faz requisição externa. A saúde que importa mesmo é aritmética:
+mantenha um caso sintético de dezembro inteiro com a semana mista e
+confira os dois divisores e os dois repousos a cada release. Se a
+fonte oficial corrigir a interpretação da EC 141/2026, o texto e a
+regra mudam juntos no mesmo commit, com a fonte citada; regra nova
+com texto velho é incidente de conteúdo.
 
-## Recuperação
+## Sintomas frequentes
 
-1. Confirmar a falha no workflow de uptime e no CI do HEAD.
-2. Voltar para a release anterior conforme `docs/ROLLBACK.md`.
-3. Conferir a demonstração no ar e o console silencioso.
-4. Fechar a issue de alerta só depois da verificação.
+- Hora extra menor que o esperado na segunda metade do mês: confira
+  se o divisor 210 foi aplicado e se o lançamento não caiu antes do
+  dia 16 por data de pagamento em vez de competência.
+- Repouso faltando na semana de 14 a 20/12: reproduza a semana isolada
+  no núcleo e rode os testes; a semana mista tem caso próprio e ele
+  não pode regredir.
+- Tela congela ao importar: olhe a ponte IPC com
+  `node scripts/ipc-real-check.mjs` antes de suspeitar da regra.
+- Estado salvo não abre na versão nova: migração com cópia de
+  segurança do cofre em `src/lib/cofre.ts`, nunca descarte silencioso.
 
-## Postmortem sem culpa
+## Voltar atrás sem perder a folha
 
-Incidente fechado ganha registro curto: linha do tempo, impacto,
-causa raiz, o que a detecção pegou e o que não pegou, e correção com
-dono e prazo. Sem nome de culpado: o sistema é que falhou. O
-registro entra no repositório, em `docs/`, e a lição vira critério
-ou teste quando couber.
+Rollback de demo e de pacote pelo caminho de `docs/ROLLBACK.md`,
+preservando os arquivos locais. Se o defeito foi de cálculo, a versão
+corrigida sai com nota no CHANGELOG nomeando o período e o divisor
+afetados, para o departamento pessoal refazer só o trecho errado.
+Tag publicada permanece intocada.
 
-## Métricas por tipo de superfície
+## Para quem escalar
 
-Serviço com pedidos usa RED: taxa, erros e duração por rota.
-Recurso com fila ou aparelho usa USE: utilização, saturação e
-erros. Superfície estática sem servidor declara isso e usa uptime,
-CI e Core Web Vitals locais, sem inventar métrica de servidor.
-Tracing distribuído é superfície inexistente sem serviço próprio
-em rede; havendo serviço, o registro estruturado com identificador
-de pedido é o primeiro passo e o tracing entra com ele.
+O mantenedor é o responsável. Escala imediata por issue de alerta:
+divisor trocado em uso real, interpretação oficial nova da EC
+141/2026, vazamento de dado de folha ou pacote divergente do código.
+Canal privado de `SECURITY.md` para segurança, e relato sempre com
+valores sintéticos, nunca com a folha verdadeira de uma empresa.
