@@ -162,3 +162,16 @@ notarização. Sem prazo escondido e sem PARCIAL disfarçado.
 ## ESP-20 Observabilidade e incidente: correção pós-re-auditoria de 2026-12-23
 
 - Veredito ESP-20: PASSA nesta correção. A re-auditoria da passada de 2026-12-23 16:30 reprovou `docs/RUNBOOK.md` por similaridade de molde com runbooks de outros repositórios. O documento foi reescrito específico deste serviço: runbook reescrito sobre a fronteira entre os dois regimes de jornada de dezembro de 2026 e a semana mista. Temas de subida, saúde, diagnóstico, rollback e escalação presentes, com comandos reais do repositório.
+
+## Passada ESP-08 a ESP-14 em 2026-12-27 (baseline A183)
+
+Vereditos amarrados ao HEAD base `492fa02c1ac0bda65b7b968e662cb9a44c9d7a4e` e aplicados no commit
+desta passada, um dono por repositório, sem exceção escondida.
+
+- ESP-08 desktop: PASSA. Empacotamento Electron com `runAsNode: false`, fuse wire provado no binário por `scripts/verificar-fuses.mjs` e trava de teste nova guardando a configuração; `ELECTRON_RUN_AS_NODE` é ignorado no app dos dois regimes.
+- ESP-09 IoT: N/A nomeado. Não há relógio de ponto físico, firmware ou sensor; o ponto de dezembro é importado em arquivo e separado dia a dia na máquina.
+- ESP-10 cloud e SRE: PASSA. A checagem de atualização nas Releases do GitHub ganhou freio adaptativo persistido (`src/lib/freioAtualizacaoRegimes.ts`, janela de 8 horas, fator 3), ligado no processo principal antes da chamada.
+- ESP-11 ofensiva: N/A nomeado. Sem WebSocket em código ou dependência; a interface conversa com o processo principal por IPC validado e a demo é estática.
+- ESP-12 defensiva: PASSA. PW.8 decidido antes da entrega: partição do dia diante do corte, freio de atualização e trava do fuse, porque revisão não prova véspera e dia do corte nem recusa sem rede; CI com cobertura, mutação e lint executou, sem achado aberto.
+- ESP-13 privacidade: PASSA. Programa do art. 50 no `PRIVACY.md` sobre ponto e salário importados, com resultado por funcionário guardado só localmente.
+- ESP-14 QA: PASSA. `src/lib/__tests__/particao-equivalencia-esp14.test.ts` exerce 6 de 6 partições do regime do dia, incluindo dia zero e dia além do mês como inválidas.

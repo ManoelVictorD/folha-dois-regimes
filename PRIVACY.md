@@ -18,3 +18,7 @@
   A requisição leva o endereço IP e a versão do app ao GitHub, sem
   nenhum dado do estado local, que nunca sai da máquina. A demo web
   não faz essa consulta.
+
+## Programa de governança em privacidade (LGPD, art. 50), 2026-12-27
+
+Entram ponto dia a dia e salário de cada funcionário para separar a jornada de 44 horas com divisor 220 da de 42 horas com divisor 210 na semana mista; o cálculo e o relatório ficam no estado local. Boas práticas: só dezembro de 2026 é tratado, nome serve para apontar hora extra e repouso faltante, exportação é ação expressa e nenhum dado vai para nuvem ou para o sistema de ponto. Risco avaliado: salário e jornada revelam renda e rotina; salvaguardas são arquivo local com permissão restrita, cofre da demonstração e ausência de telemetria. Incidente: vazamento do arquivo de estado pede contenção da cópia, aviso ao responsável pela folha, avaliação do art. 48 e registro no `SECURITY.md`. Efetividade: testes de cofre, IPC e cálculo no CI, demo sem requisição externa e revisão programada desta seção.
