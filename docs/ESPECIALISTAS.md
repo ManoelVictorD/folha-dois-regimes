@@ -175,3 +175,21 @@ desta passada, um dono por repositório, sem exceção escondida.
 - ESP-12 defensiva: PASSA. PW.8 decidido antes da entrega: partição do dia diante do corte, freio de atualização e trava do fuse, porque revisão não prova véspera e dia do corte nem recusa sem rede; CI com cobertura, mutação e lint executou, sem achado aberto.
 - ESP-13 privacidade: PASSA. Programa do art. 50 no `PRIVACY.md` sobre ponto e salário importados, com resultado por funcionário guardado só localmente.
 - ESP-14 QA: PASSA. `src/lib/__tests__/particao-equivalencia-esp14.test.ts` exerce 6 de 6 partições do regime do dia, incluindo dia zero e dia além do mês como inválidas.
+
+## ESP-15 a ESP-21, 2026-12-28
+
+- ESP-15 imagem responsiva: N/A nomeado. A apuracao nao exibe imagem
+  raster de conteudo; calendario e relatorio sao grade e texto.
+- ESP-16 titulo de pagina: PASSA. Titulo descritivo unico no
+  index.html nomeando dezembro de 2026 com duas jornadas.
+- ESP-17 excecao capturada: PASSA. Varredura executada; a unica
+  captura so com comentario e a sondagem de navegador do QA, com o
+  motivo escrito no proprio bloco.
+- ESP-18 variavel de ambiente: PASSA. .env.example novo com
+  navegadores de QA e CI, sem valor real.
+- ESP-19 revisao de dependencia: PASSA conferido no ci.yml, pull
+  request, SHA completo e fail-on-severity high.
+- ESP-20 alerta acionavel: PASSA. Criterio no docs/SLO.md para dia
+  no regime errado que altera hora extra.
+- ESP-21 esquema de dados de modelo: N/A nomeado. Sem treino nem
+  servico de modelo; regime do dia e regra de data e divisor.

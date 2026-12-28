@@ -24,3 +24,13 @@ na pasta de dados. Se o serviço recusar por cota ou sobrecarga, as
 aberturas seguintes recusam aqui mesmo e a conferência de dezembro
 segue completa. O freio mora em `src/lib/freioAtualizacaoRegimes.ts`
 e é consultado em `electron/main.ts`.
+
+## Alerta que chama uma pessoa (ESP-20), 2026-12-28
+
+Chamar quem apura o ponto apenas quando um dia de dezembro cai no
+regime errado e isso muda hora extra a pagar: vespera e dia do corte
+entre divisor 220 e 210, jornada importada sem par de marcacao ou
+relatorio que nao fecha com a soma dos dias. Dia comum ja classificado
+certo nao interrompe ninguem. O chamado aponta funcionario, dia,
+divisor aplicado e diferenca em minutos, porque a correcao e conferir
+aquele dia especifico antes de fechar a folha do mes da virada.
